@@ -2,15 +2,21 @@
 
 ## US01 - Registreren
 
-Als nieuwe student
-wil ik een account kunnen registreren
-zodat ik toegang kan krijgen tot het lesplatform.
+Als nieuwe student wil ik een account kunnen registreren zodat ik toegang kan krijgen tot het lesplatform.
 
 Prioriteit: Must
 Tijdsindicatie: 1,5 uur
 
 Acceptatiecriteria:
-Als gebruiker wil een account aanmaken
+
+- De gebruiker kan een naam, e-mailadres en wachtwoord invullen.
+- Het e-mailadres moet geldig zijn.
+- Een bestaand e-mailadres kan niet opnieuw worden geregistreerd.
+- Het wachtwoord moet minimaal 8 tekens bevatten.
+- Het wachtwoord moet twee keer hetzelfde worden ingevuld.
+- Het wachtwoord wordt niet leesbaar opgeslagen in de database.
+- De gebruiker moet de algemene voorwaarden accepteren.
+- Na succesvolle registratie krijgt de gebruiker een duidelijke bevestiging.
 
 
 ## US02 Inloggen en uitloggen
@@ -115,16 +121,17 @@ Een docent kan berichten aanpassen.
 Een docent kan berichten verwijderen.
 De wijzigingen worden opgeslagen in de database.
 
-## US09 Algemene voorwaarden bekijken en accepteren
+## US09 - Algemene voorwaarden bekijken en accepteren
 
-Als gebruiker wil ik de algemene voorwaarden kunnen bekijken en accepteren zodat ik weet waarmee ik akkoord ga bij het gebruiken van de website.
+Als nieuwe gebruiker
+wil ik de algemene voorwaarden kunnen bekijken en accepteren
+zodat ik weet welke regels gelden voor het gebruik van het lesplatform.
 
-Prioriteit: Must have
-Tijdsindicatie: 1,5 uur
+Prioriteit: Must
+Tijdsindicatie: 0,5 uur
 
 Acceptatiecriteria:
 
-De algemene voorwaarden zijn te bekijken op de website.
-Tijdens het registreren moet de gebruiker akkoord gaan.
-Zonder akkoord kan de gebruiker zich niet registreren.
-Het akkoord wordt opgeslagen in de database.
+- De algemene voorwaarden zijn via de registratiepagina te bekijken.
+- Registreren is niet mogelijk zonder de voorwaarden te accepteren.
+- De acceptatie wordt opgeslagen in de database.

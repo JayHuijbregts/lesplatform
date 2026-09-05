@@ -1,3 +1,6 @@
+<?php
+/** @var string $pageTitle */
+?>
 <!DOCTYPE html>
 <html lang="nl">
 <head>

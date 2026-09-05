@@ -11,7 +11,10 @@ spl_autoload_register(function (string $class): void {
         return;
     }
 
-    $relativeClass = substr($class, strlen($prefix));
+    $relativeClass = substr(
+        $class,
+        strlen($prefix)
+    );
 
     $file = dirname(__DIR__)
         . '/app/'
@@ -23,6 +26,7 @@ spl_autoload_register(function (string $class): void {
     }
 });
 
+use App\Controllers\AuthController;
 use App\Controllers\HomeController;
 
 $route = $_GET['route'] ?? 'home';
@@ -33,8 +37,26 @@ switch ($route) {
         $controller->index();
         break;
 
+    case 'register':
+        $controller = new AuthController();
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $controller->register();
+        } else {
+            $controller->showRegister();
+        }
+
+        break;
+
+    case 'terms':
+        $controller = new AuthController();
+        $controller->showTerms();
+        break;
+
     default:
         http_response_code(404);
+
         echo '404 - Pagina niet gevonden';
+
         break;
 }
