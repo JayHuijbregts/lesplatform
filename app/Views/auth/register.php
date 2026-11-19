@@ -42,6 +42,7 @@
     <?php if ($success): ?>
         <p>
             Je account is succesvol aangemaakt.
+            <a href="?route=login">Ga naar inloggen</a>.
         </p>
     <?php endif; ?>
 

@@ -29,6 +29,16 @@ final class User
         return $statement->fetch() !== false;
     }
 
+    public function findByEmail(string $email): ?array
+    {
+        $statement = $this->database->prepare(
+            'SELECT id, name, password, role FROM users WHERE email = :email LIMIT 1'
+        );
+        $statement->execute(['email' => $email]);
+
+        return $statement->fetch() ?: null;
+    }
+
     public function create(
         string $name,
         string $email,

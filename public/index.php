@@ -48,6 +48,31 @@ switch ($route) {
 
         break;
 
+    case 'login':
+        $controller = new AuthController();
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $controller->login();
+        } else {
+            $controller->showLogin();
+        }
+        break;
+
+    case 'logout':
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            break;
+        }
+        (new AuthController())->logout();
+        break;
+
+    case 'lessons':
+        if (empty($_SESSION['user_id'])) {
+            header('Location: ?route=login');
+            exit;
+        }
+        (new HomeController())->index();
+        break;
+
     case 'terms':
         $controller = new AuthController();
         $controller->showTerms();

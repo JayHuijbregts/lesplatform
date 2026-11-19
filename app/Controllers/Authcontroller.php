@@ -104,6 +104,60 @@ final class AuthController extends Controller
         exit;
     }
 
+    public function showLogin(): void
+    {
+        $this->view('auth/login', [
+            'pageTitle' => 'Inloggen',
+            'error' => '',
+            'csrfToken' => $this->getCsrfToken()
+        ]);
+    }
+
+    public function login(): void
+    {
+        $email = strtolower(trim($_POST['email'] ?? ''));
+        $password = $_POST['password'] ?? '';
+        $token = (string) ($_POST['csrf_token'] ?? '');
+
+        if (!$this->validateCsrfToken($token)) {
+            $error = 'Formulier verlopen. Probeer opnieuw.';
+        } else {
+            $user = (new User())->findByEmail($email);
+
+            if ($user && password_verify($password, $user['password'])) {
+                session_regenerate_id(true);
+                $_SESSION['user_id'] = $user['id'];
+                $_SESSION['user_name'] = $user['name'];
+                $_SESSION['user_role'] = $user['role'];
+
+                header('Location: ?route=lessons');
+                exit;
+            }
+
+            $error = 'E-mailadres of wachtwoord is onjuist.';
+        }
+
+        $this->view('auth/login', [
+            'pageTitle' => 'Inloggen',
+            'error' => $error,
+            'csrfToken' => $this->getCsrfToken()
+        ]);
+    }
+
+    public function logout(): void
+    {
+        if (!$this->validateCsrfToken((string) ($_POST['csrf_token'] ?? ''))) {
+            http_response_code(403);
+            echo 'Ongeldig verzoek.';
+            return;
+        }
+
+        $_SESSION = [];
+        session_destroy();
+        header('Location: ?route=login');
+        exit;
+    }
+
     public function showTerms(): void
     {
         $this->view('terms', [
