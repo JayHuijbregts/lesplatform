@@ -70,7 +70,11 @@ switch ($route) {
             header('Location: ?route=login');
             exit;
         }
-        (new HomeController())->index();
+        (new HomeController())->lessons();
+        break;
+
+    case 'lesson-detail':
+        (new HomeController())->lessonDetail();
         break;
 
     case 'terms':

@@ -1,3 +1,8 @@
+<?php
+/** @var string $error */
+/** @var string $csrfToken */
+?>
+
 <!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -28,3 +33,4 @@
     <p>Nog geen account? <a href="?route=register">Registreren</a></p>
 </body>
 </html>
+
