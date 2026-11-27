@@ -25,6 +25,7 @@ spl_autoload_register(function (string $class): void {
 use App\Controllers\AuthController;
 use App\Controllers\HomeController;
 use App\Controllers\LessonController;
+use App\Controllers\CommentController;
 
 $route = $_GET['route'] ?? 'home';
 
@@ -74,7 +75,10 @@ switch ($route) {
         break;
     case 'lesson-delete':
     (new LessonController())->delete();
-    break;
+         break;
+    case 'comment-create':
+    (new CommentController())->create();
+         break;
     case 'terms':
         $controller = new AuthController();
         $controller->showTerms();

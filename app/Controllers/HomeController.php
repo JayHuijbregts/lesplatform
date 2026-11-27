@@ -1,10 +1,10 @@
 <?php
 
 declare(strict_types=1);
-
 namespace App\Controllers;
 
 use App\Core\Controller;
+use App\Models\Comment;
 
 final class HomeController extends Controller
 {
@@ -42,10 +42,12 @@ final class HomeController extends Controller
         header('Location: ?route=lessons');
         exit;
     }
-
-    $this->view('lessons/detail', [
-        'pageTitle' => 'Lesdetail',
-        'lesson' => $lesson
-    ]);
+    $comments = (new Comment())->getByLessonId($id);
+        $this->view('lessons/detail', [
+    'pageTitle' => 'Lesdetail',
+    'lesson' => $lesson,
+    'comments' => $comments
+]);
+    
 }
 }
