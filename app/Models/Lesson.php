@@ -28,17 +28,12 @@ final class Lesson
     }
     
 public function getById(int $id): ?array
-
-{
-    
+{ 
     $stmt = $this->database->prepare(
         'SELECT * FROM lessons WHERE id = :id'
     );
-
     $stmt->execute(['id' => $id]);
-
     $lesson = $stmt->fetch(PDO::FETCH_ASSOC);
-
     return $lesson ?: null;
 
 }

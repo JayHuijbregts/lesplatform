@@ -32,7 +32,7 @@
         <h2>Lessenoverzicht</h2>
         <p>Welkom, <?= htmlspecialchars($_SESSION['user_name'], ENT_QUOTES, 'UTF-8') ?>!</p>
     <p><a href="?route=lessons">Bekijk het lessenoverzicht</a></p>
-
+    <p><a href="?route=announcements">Informatiekanaal</a></p>
         <form method="post" action="?route=logout">
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
             <button type="submit">Uitloggen</button>

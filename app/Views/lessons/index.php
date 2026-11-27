@@ -18,6 +18,7 @@
 
     <main>
         <h2>Lessenoverzicht</h2>
+        <p><a href="?route=announcements">Informatiekanaal</a></p>
 
     <?php if (($_SESSION['user_role'] ?? '') === 'teacher'): ?>
     <p>

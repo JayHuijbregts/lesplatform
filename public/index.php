@@ -26,6 +26,7 @@ use App\Controllers\AuthController;
 use App\Controllers\HomeController;
 use App\Controllers\LessonController;
 use App\Controllers\CommentController;
+use App\Controllers\AnnouncementController;
 
 $route = $_GET['route'] ?? 'home';
 
@@ -74,11 +75,23 @@ switch ($route) {
        (new LessonController())->edit();
         break;
     case 'lesson-delete':
-    (new LessonController())->delete();
+         (new LessonController())->delete();
          break;
     case 'comment-create':
-    (new CommentController())->create();
+         (new CommentController())->create();
          break;
+    case 'announcements':
+        (new AnnouncementController())->index();
+        break;         
+    case 'announcement-create':
+        (new AnnouncementController())->create();
+        break;
+    case 'announcement-edit':
+        (new AnnouncementController())->edit();
+        break;
+    case 'announcement-delete':
+        (new AnnouncementController())->delete();
+        break;
     case 'terms':
         $controller = new AuthController();
         $controller->showTerms();
