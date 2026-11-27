@@ -28,7 +28,9 @@ final class Lesson
     }
     
 public function getById(int $id): ?array
+
 {
+    
     $stmt = $this->database->prepare(
         'SELECT * FROM lessons WHERE id = :id'
     );
@@ -38,6 +40,23 @@ public function getById(int $id): ?array
     $lesson = $stmt->fetch(PDO::FETCH_ASSOC);
 
     return $lesson ?: null;
+
+}
+public function create(string $title, string $description, string $content, int $userId): bool
+{
+    $stmt = $this->database->prepare(
+        'INSERT INTO lessons (title, description, content, created_by)
+         VALUES (:title, :description, :content, :userId)'
+    );
+
+    return $stmt->execute([
+        'title' => $title,
+        'description' => $description,
+        'content' => $content,
+        'userId' => $userId
+    ]);
 }
 
 }
+
+
