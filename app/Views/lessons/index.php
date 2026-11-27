@@ -32,6 +32,15 @@
         </h3>
 
                     <p><?= htmlspecialchars($lesson['description']) ?></p>
+
+        <?php if (($_SESSION['user_role'] ?? '') === 'teacher'): ?>
+           <p>
+         <a href="?route=lesson-edit&id=<?= (int) $lesson['id'] ?>">
+            Les aanpassen
+         </a>
+            </p>
+        <?php endif; ?>
+
                 </article>
             <?php endforeach; ?>
         <?php endif; ?>

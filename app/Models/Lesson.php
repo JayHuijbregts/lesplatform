@@ -57,6 +57,24 @@ public function create(string $title, string $description, string $content, int 
     ]);
 }
 
+public function update(int $id, string $title, string $description, string $content): bool
+{
+    $stmt = $this->database->prepare(
+        'UPDATE lessons
+         SET title = :title,
+             description = :description,
+             content = :content
+         WHERE id = :id'
+    );
+
+    return $stmt->execute([
+        'id' => $id,
+        'title' => $title,
+        'description' => $description,
+        'content' => $content
+    ]);
+}
+
 }
 
 
