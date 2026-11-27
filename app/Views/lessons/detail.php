@@ -1,43 +1,72 @@
-<?php /** @var array $lesson */ ?>
-<?php /** @var string $pageTitle */ ?>
-<?php /** @var array $comments */ ?>
+<?php
+/** @var array $lesson */
+/** @var array $comments */
+?>
 
-<h1><?= htmlspecialchars($lesson['title']) ?></h1>
+<article class="lesson-card">
 
-<p><?= htmlspecialchars($lesson['description']) ?></p>
+    <h1><?= htmlspecialchars($lesson['title']) ?></h1>
 
-<div>
-    <?= nl2br(htmlspecialchars($lesson['content'])) ?>
-</div>
+    <p class="lesson-description">
+        <?= htmlspecialchars($lesson['description']) ?>
+    </p>
 
-<h2>Opmerkingen</h2>
+    <div class="lesson-content">
+        <?= nl2br(htmlspecialchars($lesson['content'])) ?>
+    </div>
 
-<?php if (empty($comments)): ?>
-    <p>Er zijn nog geen opmerkingen.</p>
-<?php else: ?>
-    <?php foreach ($comments as $comment): ?>
-        <p>
-            <strong><?= htmlspecialchars($comment['name']) ?></strong><br>
-            <?= nl2br(htmlspecialchars($comment['content'])) ?>
-        </p>
-    <?php endforeach; ?>
-<?php endif; ?>
+</article>
 
-<?php if (!empty($_SESSION['user_id'])): ?>
-    <form method="post" action="?route=comment-create">
+<section class="comments-section">
 
-        <input type="hidden" name="csrf_token"
-            value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
+    <h2>Opmerkingen</h2>
 
-        <input type="hidden" name="lesson_id"
-            value="<?= (int) $lesson['id'] ?>">
+    <?php if (empty($comments)): ?>
 
-        <textarea name="content" maxlength="1000" required></textarea><br>
+        <p>Er zijn nog geen opmerkingen.</p>
 
-        <button type="submit">Opmerking plaatsen</button>
+    <?php else: ?>
 
-    </form>
-<?php endif; ?>
+        <?php foreach ($comments as $comment): ?>
 
+            <div class="comment-card">
 
-<p><a href="?route=lessons">Terug naar lessen</a></p>
+                <strong><?= htmlspecialchars($comment['name']) ?></strong>
+
+                <p><?= nl2br(htmlspecialchars($comment['content'])) ?></p>
+
+            </div>
+
+        <?php endforeach; ?>
+
+    <?php endif; ?>
+
+    <?php if (!empty($_SESSION['user_id'])): ?>
+
+        <form class="comment-form" method="post" action="?route=comment-create">
+
+            <input type="hidden" name="csrf_token"
+                value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
+
+            <input type="hidden" name="lesson_id"
+                value="<?= (int) $lesson['id'] ?>">
+
+            <label for="content">Plaats een opmerking</label>
+
+            <textarea id="content" name="content"
+                maxlength="1000" rows="4"
+                placeholder="Schrijf hier je opmerking..." required></textarea>
+
+            <button type="submit">Opmerking plaatsen</button>
+
+        </form>
+
+    <?php endif; ?>
+
+</section>
+
+<p>
+    <a class="button button-secondary" href="?route=lessons">
+        Terug naar lessen
+    </a>
+</p>

@@ -1,28 +1,38 @@
 <?php /** @var array $announcement */ ?>
 
-<h1>Informatiebericht bewerken</h1>
+<div class="form-container">
 
-<form method="post" action="?route=announcement-edit&id=<?= (int) $announcement['id'] ?>">
+    <h1>Informatiebericht bewerken</h1>
 
-    <input type="hidden" name="csrf_token"
-        value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
+    <form method="post" action="?route=announcement-edit&id=<?= (int) $announcement['id'] ?>">
 
-    <p>
-        <label for="title">Titel</label><br>
-        <input type="text" id="title" name="title"
-            maxlength="150"
-            value="<?= htmlspecialchars($announcement['title']) ?>"
-            required>
-    </p>
+        <input type="hidden" name="csrf_token"
+            value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
 
-    <p>
-        <label for="content">Inhoud</label><br>
-        <textarea id="content" name="content"
-            rows="8" required><?= htmlspecialchars($announcement['content']) ?></textarea>
-    </p>
+        <div>
+            <label for="title">Titel</label>
+            <input type="text" id="title" name="title"
+                maxlength="150"
+                value="<?= htmlspecialchars($announcement['title']) ?>"
+                required>
+        </div>
 
-    <button type="submit">Wijzigingen opslaan</button>
+        <div>
+            <label for="content">Inhoud</label>
+            <textarea id="content" name="content"
+                rows="8" required><?= htmlspecialchars($announcement['content']) ?></textarea>
+        </div>
 
-</form>
+        <div class="card-actions">
 
-<p><a href="?route=announcements">Annuleren</a></p>
+            <button type="submit">Wijzigingen opslaan</button>
+
+            <a class="button button-secondary" href="?route=announcements">
+                Annuleren
+            </a>
+
+        </div>
+
+    </form>
+
+</div>

@@ -22,8 +22,12 @@ abstract class Controller
             );
         }
 
-        extract($data, EXTR_SKIP);
+    extract($data, EXTR_SKIP);
 
-        require $viewPath;
+    require dirname(__DIR__) . '/Views/layouts/header.php';
+
+    require $viewPath;
+
+    require dirname(__DIR__) . '/Views/layouts/footer.php'; 
     }
 }

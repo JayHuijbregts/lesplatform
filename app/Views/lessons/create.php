@@ -1,21 +1,40 @@
-<h1>Les toevoegen</h1>
+<div class="form-container">
 
-<form method="post" action="?route=lesson-create">
+    <h1>Les toevoegen</h1>
 
-    <input type="hidden" name="csrf_token"
-        value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
+    <form method="post" action="?route=lesson-create">
 
-    <label>Titel</label><br>
-    <input type="text" name="title" maxlength="150" required><br>
+        <input type="hidden" name="csrf_token"
+            value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
 
-    <label>Beschrijving</label><br>
-    <input type="text" name="description" maxlength="255" required><br>
+        <div>
+            <label for="title">Titel</label>
+            <input type="text" id="title" name="title"
+                maxlength="150" required>
+        </div>
 
-    <label>Inhoud</label><br>
-    <textarea name="content" required></textarea><br>
+        <div>
+            <label for="description">Beschrijving</label>
+            <input type="text" id="description" name="description"
+                maxlength="255" required>
+        </div>
 
-    <button type="submit">Les toevoegen</button>
+        <div>
+            <label for="content">Inhoud</label>
+            <textarea id="content" name="content"
+                rows="8" required></textarea>
+        </div>
 
-</form>
+        <div class="card-actions">
 
-<p><a href="?route=lessons">Terug naar lessen</a></p>
+            <button type="submit">Les toevoegen</button>
+
+            <a class="button button-secondary" href="?route=lessons">
+                Annuleren
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
