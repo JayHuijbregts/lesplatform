@@ -1,3 +1,7 @@
+<?php
+/** @var array $lesson */
+/** @var string $pageTitle */
+?>
 <h1>Les aanpassen</h1>
 
 <form method="post" action="?route=lesson-edit&id=<?= (int) $lesson['id'] ?>">
