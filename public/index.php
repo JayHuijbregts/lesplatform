@@ -69,6 +69,12 @@ switch ($route) {
     case 'lesson-create':
        (new LessonController())->create();
         break;
+    case 'lesson-edit':
+       (new LessonController())->edit();
+        break;
+    case 'lesson-delete':
+    (new LessonController())->delete();
+    break;
     case 'terms':
         $controller = new AuthController();
         $controller->showTerms();

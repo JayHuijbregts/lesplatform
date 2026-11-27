@@ -19,6 +19,13 @@
     <main>
         <h2>Lessenoverzicht</h2>
 
+    <?php if (($_SESSION['user_role'] ?? '') === 'teacher'): ?>
+    <p>
+        <a href="?route=lesson-create">Les toevoegen</a>
+    </p>
+    <?php endif; ?>
+
+
         <?php if (empty($lessons)): ?>
             <p>Er zijn nog geen lessen beschikbaar.</p>
         <?php else: ?>
@@ -39,6 +46,17 @@
             Les aanpassen
          </a>
             </p>
+
+    <form method="post" action="?route=lesson-delete"
+       onsubmit="return confirm('Weet je zeker dat je deze les wilt verwijderen?');">
+       <input type="hidden" name="csrf_token"
+        value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
+       <input type="hidden" name="id"
+        value="<?= (int) $lesson['id'] ?>">
+       <button type="submit">Les verwijderen</button>
+
+    </form>
+
         <?php endif; ?>
 
                 </article>

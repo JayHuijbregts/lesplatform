@@ -75,6 +75,17 @@ public function update(int $id, string $title, string $description, string $cont
     ]);
 }
 
+public function delete(int $id): bool
+{
+    $stmt = $this->database->prepare(
+        'DELETE FROM lessons WHERE id = :id'
+    );
+
+    return $stmt->execute([
+        'id' => $id
+    ]);
+}
+
 }
 
 

@@ -123,4 +123,46 @@ public function edit(): void
     ]);
 }
 
+public function delete(): void
+{
+    if (($_SESSION['user_role'] ?? '') !== 'teacher') {
+        header('Location: ?route=home');
+        exit;
+    }
+
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        http_response_code(405);
+        return;
+    }
+
+    if (
+        empty($_SESSION['csrf_token']) ||
+        !hash_equals(
+            $_SESSION['csrf_token'],
+            (string) ($_POST['csrf_token'] ?? '')
+        )
+    ) {
+        http_response_code(403);
+        echo 'Ongeldig verzoek.';
+        return;
+    }
+
+    $id = (int) ($_POST['id'] ?? 0);
+    $lessonModel = new Lesson();
+
+    if (!$lessonModel->getById($id)) {
+        http_response_code(404);
+        echo 'Les niet gevonden.';
+        return;
+    }
+
+    if (!$lessonModel->delete($id)) {
+        echo 'De les kon niet worden verwijderd.';
+        return;
+    }
+
+    header('Location: ?route=lessons');
+    exit;
+}
+
 }
